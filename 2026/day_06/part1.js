@@ -43,8 +43,9 @@ const start = corners.pop();
 corners.forEach((target) => {
   const visited = new Set();
   let pointer = start;
-  function traverse(start) {
-    while (pointer !== target) visited.add(start);
-    lights.get(start).forEach((n) => traverse(n));
-  }
+  while (pointer !== target)
+    function traverse(start, distance) {
+      visited.add(start);
+      lights.get(start).forEach((n) => traverse(n));
+    }
 });
