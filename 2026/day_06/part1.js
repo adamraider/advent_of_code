@@ -32,20 +32,23 @@ for (let i = 0; i < parsed.length; i++) {
   });
 }
 
-console.log(lights);
-
 const corners = Object.entries(lights).filter(([key, dests], index) => {
   return dests.size === 2;
 });
-console.log(corners);
 
+console.log(corners);
 const start = corners.pop();
 corners.forEach((target) => {
+  const queue = [parseInt(target[0])];
   const visited = new Set();
-  let pointer = start;
-  while (pointer !== target)
-    function traverse(start, distance) {
-      visited.add(start);
-      lights.get(start).forEach((n) => traverse(n));
-    }
+  const visitedArr = [];
+  let pointer;
+  while (pointer !== parseInt(start[0]) && queue.length) {
+    pointer = queue.shift();
+    visited.add(pointer);
+    visitedArr.push(pointer);
+    queue.push(...lights[pointer].values().filter((n) => !visited.has(n)));
+  }
+  visitedArr.push(pointer);
+  console.log(visitedArr);
 });
